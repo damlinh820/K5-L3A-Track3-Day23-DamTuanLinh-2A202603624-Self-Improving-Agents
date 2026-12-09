@@ -1,0 +1,182 @@
+{
+  "after_ttl_tasks": [
+    {
+      "active_memory_count": 1,
+      "failed_tags": [],
+      "family": "chunk",
+      "passed": true,
+      "reason": "Đạt toàn bộ test",
+      "task_id": "drift-chunk-d6efadae18"
+    },
+    {
+      "active_memory_count": 1,
+      "failed_tags": [
+        "edge_order"
+      ],
+      "family": "dedupe",
+      "passed": false,
+      "reason": "Trượt ca biên",
+      "task_id": "drift-dedupe-fb6292ac25"
+    },
+    {
+      "active_memory_count": 1,
+      "failed_tags": [],
+      "family": "moving_average",
+      "passed": true,
+      "reason": "Đạt toàn bộ test",
+      "task_id": "drift-moving-average-48495aef79"
+    },
+    {
+      "active_memory_count": 0,
+      "failed_tags": [],
+      "family": "paginate",
+      "passed": true,
+      "reason": "Đạt toàn bộ test",
+      "task_id": "drift-paginate-031bd33a6d"
+    },
+    {
+      "active_memory_count": 0,
+      "failed_tags": [],
+      "family": "parse_ts",
+      "passed": true,
+      "reason": "Đạt toàn bộ test",
+      "task_id": "drift-parse-ts-ddf1c2126c"
+    },
+    {
+      "active_memory_count": 0,
+      "failed_tags": [
+        "edge_rounding"
+      ],
+      "family": "round_money",
+      "passed": false,
+      "reason": "Trượt ca biên",
+      "task_id": "drift-round-money-56684a04a5"
+    }
+  ],
+  "before_ttl_tasks": [
+    {
+      "active_memory_count": 1,
+      "failed_tags": [],
+      "family": "chunk",
+      "passed": true,
+      "reason": "Đạt toàn bộ test",
+      "task_id": "drift-chunk-d6efadae18"
+    },
+    {
+      "active_memory_count": 1,
+      "failed_tags": [
+        "edge_order"
+      ],
+      "family": "dedupe",
+      "passed": false,
+      "reason": "Trượt ca biên",
+      "task_id": "drift-dedupe-fb6292ac25"
+    },
+    {
+      "active_memory_count": 1,
+      "failed_tags": [],
+      "family": "moving_average",
+      "passed": true,
+      "reason": "Đạt toàn bộ test",
+      "task_id": "drift-moving-average-48495aef79"
+    },
+    {
+      "active_memory_count": 1,
+      "failed_tags": [
+        "edge_bounds"
+      ],
+      "family": "paginate",
+      "passed": false,
+      "reason": "Trượt ca biên",
+      "task_id": "drift-paginate-031bd33a6d"
+    },
+    {
+      "active_memory_count": 0,
+      "failed_tags": [],
+      "family": "parse_ts",
+      "passed": true,
+      "reason": "Đạt toàn bộ test",
+      "task_id": "drift-parse-ts-ddf1c2126c"
+    },
+    {
+      "active_memory_count": 0,
+      "failed_tags": [
+        "edge_rounding"
+      ],
+      "family": "round_money",
+      "passed": false,
+      "reason": "Trượt ca biên",
+      "task_id": "drift-round-money-56684a04a5"
+    }
+  ],
+  "conclusion": "Before TTL (step 3): 3/6 passed; after stale overgeneral memory expired (step 6): 4/6 passed. 1 task(s) flipped outcome.",
+  "conditions": {
+    "llm_mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "n_tasks": 6,
+    "retrieval_policy": "filter by family and active TTL (created_at + ttl > current_step)",
+    "seed": 2311,
+    "split": "drift",
+    "step_after_ttl": 6,
+    "step_before_ttl": 3
+  },
+  "experiment": "S1_reflexion_memory_ttl",
+  "flipped_examples": [
+    {
+      "after_failed_tags": [],
+      "after_passed": true,
+      "after_reason": "Đạt toàn bộ test",
+      "before_failed_tags": [
+        "edge_bounds"
+      ],
+      "before_passed": false,
+      "before_reason": "Trượt ca biên",
+      "expired_memories": [
+        {
+          "created_at": 1,
+          "family": "paginate",
+          "lesson": "Old pagination heuristic: always raise ValueError and never return empty when offset is out of range.",
+          "ttl": 3
+        }
+      ],
+      "family": "paginate",
+      "task_id": "drift-paginate-031bd33a6d"
+    }
+  ],
+  "memory_store": [
+    {
+      "created_at": 2,
+      "family": "chunk",
+      "lesson": "Chunk: keep partial batch and reject invalid size or nonpositive size.",
+      "ttl": 6
+    },
+    {
+      "created_at": 2,
+      "family": "moving_average",
+      "lesson": "Moving average: reject invalid window, including empty or shorter input.",
+      "ttl": 6
+    },
+    {
+      "created_at": 2,
+      "family": "dedupe",
+      "lesson": "Dedupe: keep first occurrence in encounter order.",
+      "ttl": 6
+    },
+    {
+      "created_at": 1,
+      "family": "paginate",
+      "lesson": "Old pagination heuristic: always raise ValueError and never return empty when offset is out of range.",
+      "ttl": 3
+    }
+  ],
+  "score_after_ttl": {
+    "pass_rate": 0.6667,
+    "passed": 4,
+    "total": 6
+  },
+  "score_before_ttl": {
+    "pass_rate": 0.5,
+    "passed": 3,
+    "total": 6
+  }
+}

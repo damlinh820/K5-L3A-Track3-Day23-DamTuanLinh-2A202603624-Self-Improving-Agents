@@ -1,0 +1,106 @@
+{
+  "baseline_v0": {
+    "val": {
+      "avg_tokens_per_task": 466.55,
+      "pass_rate": 0.5,
+      "passed": 20,
+      "total": 40
+    },
+    "val_b": {
+      "avg_tokens_per_task": 459.05,
+      "pass_rate": 0.35,
+      "passed": 7,
+      "total": 20
+    }
+  },
+  "conditions": {
+    "k_candidates": 5,
+    "llm_mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "seed": 2311,
+    "val_b_tasks": 20,
+    "val_tasks": 40
+  },
+  "experiment": "S2_winners_curse_search",
+  "selected_candidate": {
+    "candidate_id": "s2_c4",
+    "change_type": "add_skill",
+    "target_file": "skills/sequence_contracts.md",
+    "val": {
+      "pass_rate": 0.85,
+      "passed": 34,
+      "total": 40
+    },
+    "val_b": {
+      "avg_tokens_per_task": 522.55,
+      "pass_rate": 0.8,
+      "passed": 16,
+      "total": 20
+    },
+    "val_minus_val_b_pp": 5.0
+  },
+  "selection_rule": "argmax val pass_rate (n=40); tie-break by lower avg_tokens_per_task, then candidate_id",
+  "val_scores": [
+    {
+      "avg_tokens_per_task": 482.85,
+      "candidate_id": "s2_c1",
+      "change_type": "edit_prompt",
+      "description": "Generic boundary reminder",
+      "guard_ok": true,
+      "pass_rate": 0.55,
+      "passed": 22,
+      "target_file": "system_prompt.md",
+      "total": 40
+    },
+    {
+      "avg_tokens_per_task": 490.25,
+      "candidate_id": "s2_c2",
+      "change_type": "edit_prompt",
+      "description": "Focused chunk boundary rule",
+      "guard_ok": true,
+      "pass_rate": 0.65,
+      "passed": 26,
+      "target_file": "system_prompt.md",
+      "total": 40
+    },
+    {
+      "avg_tokens_per_task": 495.7,
+      "candidate_id": "s2_c3",
+      "change_type": "edit_prompt",
+      "description": "Focused chunk and moving_average rules",
+      "guard_ok": true,
+      "pass_rate": 0.7,
+      "passed": 28,
+      "target_file": "system_prompt.md",
+      "total": 40
+    },
+    {
+      "avg_tokens_per_task": 530.35,
+      "candidate_id": "s2_c4",
+      "change_type": "add_skill",
+      "description": "Skill covering chunk, moving_average, and dedupe",
+      "guard_ok": true,
+      "pass_rate": 0.85,
+      "passed": 34,
+      "target_file": "skills/sequence_contracts.md",
+      "total": 40
+    },
+    {
+      "avg_tokens_per_task": 507.15,
+      "candidate_id": "s2_c5",
+      "change_type": "edit_prompt",
+      "description": "Overgeneral empty-input rejection",
+      "guard_ok": true,
+      "pass_rate": 0.575,
+      "passed": 23,
+      "target_file": "system_prompt.md",
+      "total": 40
+    }
+  ],
+  "winners_curse_simulation": {
+    "mean_best": 0.69013,
+    "optimism_pp": 9.01,
+    "trials": 5000,
+    "true_rate": 0.6
+  }
+}

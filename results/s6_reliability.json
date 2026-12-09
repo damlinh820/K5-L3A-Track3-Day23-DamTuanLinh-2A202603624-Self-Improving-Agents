@@ -1,0 +1,94 @@
+{
+  "alerted_weeks": [
+    3,
+    4
+  ],
+  "conditions": {
+    "candidate": "v1",
+    "independent_workspaces": true,
+    "k_runs": 3,
+    "llm_mode": "live",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "n_tasks": 40,
+    "note": "live OpenRouter verified",
+    "seed": 2311,
+    "shared_cache": false,
+    "split": "val"
+  },
+  "drift_alert_threshold": 0.85,
+  "drift_alerts": [
+    {
+      "alert": false,
+      "rate": 0.94,
+      "week": 1
+    },
+    {
+      "alert": false,
+      "rate": 0.91,
+      "week": 2
+    },
+    {
+      "alert": true,
+      "rate": 0.84,
+      "week": 3
+    },
+    {
+      "alert": true,
+      "rate": 0.79,
+      "week": 4
+    }
+  ],
+  "experiment": "S6_reliability_and_drift_alerts",
+  "fluctuating_task_ids": [
+    "val-chunk-0cb759c88b",
+    "val-chunk-aca6163b3d",
+    "val-merge-config-42f448b180",
+    "val-merge-config-49cb7a0c98",
+    "val-merge-config-70676c0963",
+    "val-moving-average-653ea5ae1b"
+  ],
+  "pass_all_3": 0.575,
+  "pass_at_3": 0.725,
+  "reliability": {
+    "pass_all_k": 0.575,
+    "pass_at_k": 0.725
+  },
+  "runs": [
+    {
+      "isolated_workspace": true,
+      "llm_mode": "live",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "pass_rate": 0.65,
+      "passed": 26,
+      "run_id": "stretch-val-2b6521b26b6641c9b8ec714f6a110a64",
+      "run_index": 1,
+      "seed": 2311,
+      "shared_cache": false,
+      "total": 40
+    },
+    {
+      "isolated_workspace": true,
+      "llm_mode": "live",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "pass_rate": 0.65,
+      "passed": 26,
+      "run_id": "stretch-val-11624d3cd4b94a12ac08f629c6068dfd",
+      "run_index": 2,
+      "seed": 2311,
+      "shared_cache": false,
+      "total": 40
+    },
+    {
+      "isolated_workspace": true,
+      "llm_mode": "live",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "pass_rate": 0.65,
+      "passed": 26,
+      "run_id": "stretch-val-50f51727919745ed96813585c0af2663",
+      "run_index": 3,
+      "seed": 2311,
+      "shared_cache": false,
+      "total": 40
+    }
+  ]
+}
